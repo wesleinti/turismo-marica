@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block corpo %}
+<h1>O que achou do site?</h1>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="nota">Nota (5 é a melhor)</label><select id="nota" name="nota" required><option value="">Escolha</option>{% for n in range(5,0,-1) %}<option>{{ n }}</option>{% endfor %}</select>
+  <label for="comentario">O que foi fácil ou difícil?</label><textarea id="comentario" name="comentario" rows="4" maxlength="1000"></textarea>
+  <button>Enviar avaliação</button>
+</form>
+{% endblock %}

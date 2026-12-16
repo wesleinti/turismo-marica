@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block corpo %}
+<h1>Cadastre seu negócio</h1>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="nome">Nome do negócio</label><input id="nome" name="nome" required maxlength="200">
+  <label for="tipo">Tipo</label><select id="tipo" name="tipo" required><option value="">Escolha</option>{% for t in tipos %}<option>{{ t }}</option>{% endfor %}</select>
+  <label for="descricao">O que você oferece</label><textarea id="descricao" name="descricao" rows="3" maxlength="500"></textarea>
+  <label for="endereco">Endereço ou bairro</label><input id="endereco" name="endereco" maxlength="200">
+  <label for="contato">Telefone ou rede social (será público)</label><input id="contato" name="contato" maxlength="100">
+  <label class="marcar"><input type="checkbox" name="autorizo" required> Sou responsável pelo negócio e autorizo a publicação destes dados.</label>
+  <button>Enviar cadastro</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block corpo %}
+<h1>Onde comer, dormir e passear em Maricá</h1>
+<p>Negócios locais cadastrados pelos próprios comerciantes.</p>
+<nav class="filtros" aria-label="Filtrar por tipo">
+  <a href="/" {% if not tipo %}aria-current="page"{% endif %}>Todos</a>
+  {% for t in tipos %}<a href="/?tipo={{ t|urlencode }}" {% if t == tipo %}aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}
+</nav>
+<ul class="lista">
+{% for e in lista %}
+  <li><h2>{{ e.nome }}</h2><p><strong>{{ e.tipo }}</strong></p>
+    {% if e.descricao %}<p>{{ e.descricao }}</p>{% endif %}
+    {% if e.endereco %}<p>Endereço: {{ e.endereco }}</p>{% endif %}
+    {% if e.contato %}<p>Contato: {{ e.contato }}</p>{% endif %}</li>
+{% else %}
+  <li>Ainda não há negócios aqui. <a href="/cadastro">Cadastre o primeiro</a>.</li>
+{% endfor %}
+</ul>
+{% endblock %}

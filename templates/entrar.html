@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block corpo %}
+<h1>Antes de continuar, quem é você?</h1>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="nome">Seu nome</label><input id="nome" name="nome" required maxlength="80" autocomplete="name">
+  <label class="marcar"><input type="checkbox" name="aceite" required> Aceito que meu nome, a data e a hora dos acessos sejam registrados e usados no relatório acadêmico deste projeto.</label>
+  <button>Entrar</button>
+</form>
+{% endblock %}
