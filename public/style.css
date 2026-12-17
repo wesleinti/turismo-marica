@@ -33,3 +33,15 @@ form button{width:100%}
 footer{border-top:4px double var(--tinta);padding-top:.8rem;text-align:center;font-size:.95rem}
 .lema{margin:-.5rem 0 .8rem;font:italic 1.15rem "Playfair Display",Georgia,serif}
 .mumbuca{display:inline-block;font-weight:700;color:var(--selo);border:2px solid var(--selo);padding:.1rem .6rem;transform:rotate(-2deg)}
+
+/* Cores dos símbolos de Maricá: azul, vermelho, verde e ouro */
+:root{--selo:#b02a25;--azul:#175a8c;--verde:#2f6b4f;--ouro:#e0a526}
+.folha{border-top:10px solid var(--selo)}
+.estrelas{margin:.7rem 0 0;color:var(--selo);font-size:1.1rem}
+.titulo{color:var(--azul);padding-top:.2rem}
+.paisagem{display:block;width:100%;height:clamp(60px,11vw,100px)}
+header nav{border-color:var(--azul)}
+.secoes [aria-current]{background:var(--azul);border-color:var(--azul)}
+article h2{color:var(--azul);border-bottom:3px solid var(--ouro)}
+.secao{color:var(--verde)}
+footer{border-color:var(--azul)}
