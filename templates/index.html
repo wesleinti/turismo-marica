@@ -1,18 +1,20 @@
 {% extends "base.html" %}{% block corpo %}
-<h1>Onde comer, dormir e passear em Maricá</h1>
-<p>Negócios locais cadastrados pelos próprios comerciantes.</p>
-<nav class="filtros" aria-label="Filtrar por tipo">
+<h1>Onde comer, dormir, passear e comprar em Maricá</h1>
+<nav class="secoes" aria-label="Seções">
   <a href="/" {% if not tipo %}aria-current="page"{% endif %}>Todos</a>
   {% for t in tipos %}<a href="/?tipo={{ t|urlencode }}" {% if t == tipo %}aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}
 </nav>
-<ul class="lista">
+<div class="colunas">
 {% for e in lista %}
-  <li><h2>{{ e.nome }}</h2><p><strong>{{ e.tipo }}</strong></p>
+  <article>
+    <p class="secao">{{ e.tipo }}</p>
+    <h2>{{ e.nome }}</h2>
+    {% if e.aceita_mumbuca %}<p class="mumbuca">Aceita Mumbuca</p>{% endif %}
     {% if e.descricao %}<p>{{ e.descricao }}</p>{% endif %}
-    {% if e.endereco %}<p>Endereço: {{ e.endereco }}</p>{% endif %}
-    {% if e.contato %}<p>Contato: {{ e.contato }}</p>{% endif %}</li>
-{% else %}
-  <li>Ainda não há negócios aqui. <a href="/cadastro">Cadastre o primeiro</a>.</li>
+    {% if e.endereco %}<p>{{ e.endereco }}</p>{% endif %}
+    {% if e.contato %}<p><strong>Tratar:</strong> {{ e.contato }}</p>{% endif %}
+  </article>
 {% endfor %}
-</ul>
+  <article class="convite"><h2>Anuncie aqui</h2><p>Seu negócio nesta página, sem pagar nada.</p><a class="botao" href="/cadastro">Publicar anúncio</a></article>
+</div>
 {% endblock %}

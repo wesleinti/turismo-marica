@@ -22,3 +22,5 @@ create view acessos_relatorio with (security_invoker = true) as
 select nome, pagina,
   to_char(criado_em at time zone 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI') as data_hora
 from acessos order by criado_em;
+
+alter table estabelecimentos add column if not exists aceita_mumbuca boolean not null default false;

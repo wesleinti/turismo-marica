@@ -62,6 +62,7 @@ def entrar():
 def cadastro():
     if request.method == "POST":
         dados = {c: campo(c, 500) for c in ("nome", "tipo", "descricao", "endereco", "contato")}
+        dados["aceita_mumbuca"] = bool(request.form.get("aceita_mumbuca"))
         if dados["nome"] and dados["tipo"] in TIPOS and request.form.get("autorizo"):
             db().table("estabelecimentos").insert(dados).execute()
             flash("Cadastro recebido. Ele aparece na lista depois de ser conferido.")

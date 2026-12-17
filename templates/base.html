@@ -2,20 +2,24 @@
 <html lang="pt-br">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turismo em Maricá</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<title>Correio Maricaense</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playfair+Display:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="folha">
 <header>
-  <a class="marca" href="/">Turismo em Maricá</a>
-  <nav aria-label="Principal"><a href="/">Lugares</a><a href="/cadastro">Cadastrar negócio</a><a href="/feedback">Avaliar o site</a></nav>
+  <p class="linha-topo"><span>Maricá, RJ</span><span>Anúncio grátis para o comércio local</span></p>
+  <a class="titulo" href="/">Correio Maricaense</a>
+  <p class="lema">Os classificados da nossa cidade</p>
+  <nav aria-label="Principal"><a href="/">Ver anúncios</a><a href="/cadastro">Anunciar</a><a href="/feedback">Cartas do leitor</a></nav>
 </header>
 <main id="conteudo">
   {% for m in get_flashed_messages() %}<p class="aviso" role="status">{{ m }}</p>{% endfor %}
   {% block corpo %}{% endblock %}
 </main>
-<footer>Projeto de extensão universitária (Uninter), sem fins comerciais.</footer>
+<footer>Projeto de extensão universitária da Uninter, sem fins comerciais.</footer>
+</div>
 </body>
 </html>
