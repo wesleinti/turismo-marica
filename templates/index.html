@@ -13,6 +13,8 @@
     {% if e.descricao %}<p>{{ e.descricao }}</p>{% endif %}
     {% if e.endereco %}<p>{{ e.endereco }}</p>{% endif %}
     {% if e.contato %}<p><strong>Tratar:</strong> {{ e.contato }}</p>{% endif %}
+    {% if e.instagram %}<p><strong>Instagram:</strong> <a href="https://www.instagram.com/{{ e.instagram }}/" target="_blank" rel="noopener noreferrer nofollow">@{{ e.instagram }}</a></p>{% endif %}
+    <form class="denuncia" method="post" action="/denunciar/{{ e.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Denunciar anúncio</button></form>
   </article>
 {% endfor %}
   <article class="convite"><h2>Anuncie aqui</h2><p>Seu negócio nesta página, sem pagar nada.</p><a class="botao" href="/cadastro">Publicar anúncio</a></article>

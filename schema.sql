@@ -24,3 +24,12 @@ select nome, pagina,
 from acessos order by criado_em;
 
 alter table estabelecimentos add column if not exists aceita_mumbuca boolean not null default false;
+
+-- Segurança e contatos (dezembro)
+alter table estabelecimentos add column if not exists instagram text;
+create table if not exists denuncias (
+  id bigint generated always as identity primary key,
+  estabelecimento_id bigint not null,
+  criado_em timestamptz not null default now());
+alter table denuncias enable row level security;
+grant select, insert on denuncias to service_role;

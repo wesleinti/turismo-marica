@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correio Maricaense</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playfair+Display:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -31,7 +31,7 @@
   {% for m in get_flashed_messages() %}<p class="aviso" role="status">{{ m }}</p>{% endfor %}
   {% block corpo %}{% endblock %}
 </main>
-<footer>Projeto de extensão universitária da Uninter, sem fins comerciais.</footer>
+<footer>Projeto de extensão universitária da Uninter. <a href="/privacidade">Privacidade</a></footer>
 </div>
 </body>
 </html>

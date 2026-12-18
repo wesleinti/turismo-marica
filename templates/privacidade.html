@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block corpo %}
+<h1>Como usamos seus dados</h1>
+<p>O Correio Maricaense é um projeto de extensão universitária da Uninter, feito por Weslei, aluno do curso.</p>
+<h2>Quais dados coletamos</h2>
+<ul>
+<li><strong>Nome, data e hora dos acessos:</strong> usados apenas para comprovar a aplicação do projeto no relatório acadêmico.</li>
+<li><strong>Dados do anúncio</strong> (nome do negócio, texto, endereço, contato e Instagram): ficam públicos no site depois de conferidos.</li>
+<li><strong>Avaliações do site:</strong> usadas no relatório acadêmico.</li>
+</ul>
+<h2>Seus direitos</h2>
+<p>Você pode pedir acesso, correção ou exclusão dos seus dados, a qualquer momento.{% if contato_email %} Escreva para <strong>{{ contato_email }}</strong>.{% endif %}</p>
+<p>Não vendemos nem compartilhamos seus dados com terceiros. Eles ficam guardados em um banco de dados na plataforma Supabase.</p>
+<h2>Denúncias</h2>
+<p>Se um anúncio for falso ou ofensivo, use o botão "Denunciar anúncio".</p>
+{% endblock %}

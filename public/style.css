@@ -45,3 +45,9 @@ header nav{border-color:var(--azul)}
 article h2{color:var(--azul);border-bottom:3px solid var(--ouro)}
 .secao{color:var(--verde)}
 footer{border-color:var(--azul)}
+
+.armadilha{position:absolute;left:-999rem}
+article form.denuncia{border:0;outline:0;padding:0;margin:.6rem 0 0;background:none}
+.denuncia button{background:none;color:#5a5448;font:.9rem "Atkinson Hyperlegible",Arial,sans-serif;text-decoration:underline;padding:0;margin:0;width:auto}
+fieldset{border:1px solid var(--tinta);margin:1.25rem 0 0;padding:.5rem 1rem 1rem}
+legend{font-weight:700;padding-inline:.4rem}

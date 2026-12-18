@@ -7,8 +7,11 @@
   <label for="descricao">Texto do anúncio</label><textarea id="descricao" name="descricao" rows="3" maxlength="500"></textarea>
   <label for="endereco">Endereço ou bairro</label><input id="endereco" name="endereco" maxlength="200">
   <label for="contato">Telefone ou rede social (será público)</label><input id="contato" name="contato" maxlength="100">
+  <div class="armadilha" aria-hidden="true"><label for="site">Não preencha este campo</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+  <label for="instagram">Instagram (opcional): @ ou link do perfil</label><input id="instagram" name="instagram" maxlength="120" autocomplete="off">
   <label class="marcar"><input type="checkbox" name="aceita_mumbuca"> Meu negócio aceita Mumbuca.</label>
   <label class="marcar"><input type="checkbox" name="autorizo" required> Sou responsável pelo negócio e autorizo a publicação destes dados.</label>
+  <p><a href="/privacidade">Como usamos seus dados</a></p>
   <button>Enviar anúncio</button>
 </form>
 {% endblock %}
