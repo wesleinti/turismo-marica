@@ -103,6 +103,7 @@ def cadastro():
         flash("Os cadastros estão temporariamente fechados. Tente novamente em alguns dias.")
         return render_template("cadastro.html")
     dados = {c: campo(c, 500) for c in ("nome", "tipo", "descricao", "endereco", "contato")}
+    dados["descricao"] = re.sub(r"\n{3,}", "\n\n", dados["descricao"].replace("\r\n", "\n").replace("\r", "\n"))
     dados["aceita_mumbuca"] = bool(request.form.get("aceita_mumbuca"))
     if campo("instagram"):
         dados["instagram"] = usuario_instagram(campo("instagram"))

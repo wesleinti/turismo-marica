@@ -10,7 +10,7 @@
     <p class="secao">{{ e.tipo }}</p>
     <h2>{{ e.nome }}</h2>
     {% if e.aceita_mumbuca %}<p class="mumbuca">Aceita Mumbuca</p>{% endif %}
-    {% if e.descricao %}<p>{{ e.descricao }}</p>{% endif %}
+    {% if e.descricao %}<p class="texto">{{ e.descricao }}</p>{% endif %}
     {% if e.endereco %}<p>{{ e.endereco }}</p>{% endif %}
     {% if e.contato %}<p><strong>Tratar:</strong> {{ e.contato }}</p>{% endif %}
     {% if e.instagram %}<p><strong>Instagram:</strong> <a href="https://www.instagram.com/{{ e.instagram }}/" target="_blank" rel="noopener noreferrer nofollow">@{{ e.instagram }}</a></p>{% endif %}
