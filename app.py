@@ -143,3 +143,16 @@ def denunciar(eid):
 @app.route("/privacidade")
 def privacidade():
     return render_template("privacidade.html")
+
+@app.route("/api/saude")
+def saude():
+    """Chamada diária da Vercel (cron) para manter o projeto do Supabase ativo."""
+    segredo = os.environ.get("CRON_SECRET")
+    if segredo and request.headers.get("Authorization") != f"Bearer {segredo}":
+        abort(401)
+    db().table("estabelecimentos").select("id").limit(1).execute()
+    return "ok"
+
+@app.errorhandler(500)
+def erro_servidor(e):
+    return render_template("erro.html"), 503
